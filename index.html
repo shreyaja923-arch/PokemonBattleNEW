@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pokémon Battle Game</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;600;800&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Inter', sans-serif;
+    text-align: center;
+    background: #f5f5f5;
+    margin: 0;
+    padding: 20px;
+  }
+  h1 { margin-bottom: 10px; }
+  .cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+  .card {
+    border: 2px solid #333;
+    border-radius: 10px;
+    padding: 15px;
+    width: 220px;
+    cursor: pointer;
+    position: relative;
+    background: #fff;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .card:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.2);}
+  .selected { border-color: blue; }
+  .win { background-color: #b2f2bb; }
+  .lose { background-color: #ffb3b3; }
+  .tie { background-color: #fff3bf; }
+  .pic { width: 120px; height: 120px; object-fit: contain; }
+  .types { margin: 5px 0; }
+  .type-badge {
+    display: inline-block;
+    padding: 2px 6px;
+    margin: 2px;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 12px;
+  }
+  .attack-bar, .defense-bar, .speed-bar {
+    background: #eee;
+    border-radius: 5px;
+    overflow: hidden;
+    margin: 5px 0;
+    height: 10px;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 0;
+    background: #4caf50;
+    transition: width 0.8s ease-in-out;
+  }
+  #statSelection button.selected { background-color: lightblue; }
+  #buttons { margin-top: 20px; }
+  #scoreboard { margin-top: 20px; font-size: 18px; }
+  .hover-info {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    color: #fff;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    border-radius: 10px;
+  }
+  .card:hover .hover-info { display: flex; }
+</style>
+</head>
+<body>
+
+<h1>Pokémon Battle</h1>
+
+<div id="statSelection">
+  <button data-stat="attack" class="selected">Attack</button>
+  <button data-stat="defense">Defense</button>
+  <button data-stat="speed">Speed</button>
+</div>
+
+<div class="cards">
+  <div id="leftCard" class="card">
+    <h3 class="name">Loading…</h3>
+    <img class="pic" src="" alt="Pokémon">
+    <div class="types"></div>
+    <div>Attack: <div class="attack-bar"><div class="bar-fill" data-bar="attack"></div></div></div>
+    <div>Defense: <div class="defense-bar"><div class="bar-fill" data-bar="defense"></div></div></div>
+    <div>Speed: <div class="speed-bar"><div class="bar-fill" data-bar="speed"></div></div></div>
+    <p>Abilities: <span class="abilities"></span></p>
+    <div class="hover-info"></div>
+  </div>
+
+  <div id="rightCard" class="card">
+    <h3 class="name">Loading…</h3>
+    <img class="pic" src="" alt="Pokémon">
+    <div class="types"></div>
+    <div>Attack: <div class="attack-bar"><div class="bar-fill" data-bar="attack"></div></div></div>
+    <div>Defense: <div class="defense-bar"><div class="bar-fill" data-bar="defense"></div></div></div>
+    <div>Speed: <div class="speed-bar"><div class="bar-fill" data-bar="speed"></div></div></div>
+    <p>Abilities: <span class="abilities"></span></p>
+    <div class="hover-info"></div>
+  </div>
+</div>
+
+<div id="buttons">
+  <button id="newBattle">New Battle</button>
+  <button id="reset">Reset</button>
+</div>
+
+<p id="battleMessage"></p>
+<div id="scoreboard">
+  Wins: <span id="wins">0</span> |
+  Losses: <span id="losses">0</span> |
+  Ties: <span id="ties">0</span>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
